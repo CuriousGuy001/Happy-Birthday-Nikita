@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday NIkita 🎂🎉</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to top right, #ffb6c1, #ffe4e1);
+      font-family: 'Segoe UI', sans-serif;
+      color: #4b0082;
+      overflow-x: hidden;
+      text-align: center;
+    }
+    h1 {
+      margin-top: 40px;
+      font-size: 3em;
+      text-shadow: 2px 2px 10px #ff69b4;
+    }
+    .decor {
+      width: 100%;
+      margin: 20px auto;
+    }
+    .balloons {
+      width: 100px;
+      animation: float 4s infinite ease-in-out;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-30px); }
+      100% { transform: translateY(0); }
+    }
+    .message, #surprise-message, .photo-gallery {
+      display: none;
+      margin: 20px auto;
+      background: rgba(255, 255, 255, 0.8);
+      color: #4b0082;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      width: 85%;
+    }
+    .surprise-btn, .submit-btn {
+      background: #ff69b4;
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      margin: 30px auto;
+      font-size: 1.2em;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 12px rgba(255, 20, 147, 0.4);
+    }
+    .surprise-btn:hover, .submit-btn:hover {
+      background: #fff;
+      color: #ff1493;
+    }
+    .photo-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+    .photo-gallery img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    textarea {
+      width: 80%;
+      height: 100px;
+      border-radius: 10px;
+      border: none;
+      padding: 10px;
+      font-size: 1em;
+      resize: none;
+    }
+    form {
+      margin: 40px auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Birthday Song -->
+  <audio autoplay loop>
+    <source src="song.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Decorations -->
+  <div class="decor">
+    <img class="balloons" src="d.jpg" alt="balloon">
+  </div>
+
+  <h1>Happy Birthday, Nikita   🎂🎈💐</h1>
+
+  <button class="surprise-btn" onclick="startSurprise()">Click Here for Wishes 💌</button>
+
+  <div id="surprise-message" class="message">
+    <p>Happy Birthday! 🎂✨<br><br>
+    Today is the day the world was blessed with your beautiful presence. 🌍✨<br>
+    Your laughter is music, your smile lights up my soul, and your love is the most precious gift of all.<br>
+    I can't light real candles on this screen, but know that my heart glows for you every moment. 🕯️❤️<br>
+    You're my best memory, my truest feeling, and the most beautiful part of my life.<br><br>
+
+
+After thinking all day, I just wanted to send this into the universe for you. All these years, I've always waited for this day just to wish you. I was never sure if my presence or wishes were wanted, and I have always respected your space and your decision completely.
+
+But today, I simply want to say: I hope you have a very, very happy birthday. 🥳🎉 I pray that Kanha ji fulfills all your wishes and prayers. Swasth raho, khush raho, aage badhti raho. 🌸 Keep making everyone proud—I know I will always be proud of you.<br><br>
+
+No matter what, I will always be your well-wisher. Today and every year, my wish for your happiness remains the same. ❤️
+
+I hope we can someday reach a point where we can look at each other with a smile and share well-wishes as good friends, whatever you feel is right. 🤗
+
+Have a beautiful day filled with all the joy you deserve. 🕊️💖<br><br>
+    Happy Birthday, Sunshine! ☀️💖</p>
+  </div>
+
+<!--
+# <div class="photo-gallery" id="photos">
+#   <img src="1.jpg" alt="Pic 2">
+#   <img src="2.jpg" alt="Pic 3">
+#   <img src="3.jpg" alt="Pic 4">
+#   <img src="4.jpg" alt="Pic 6">
+#   <img src="5.jpg" alt="Pic 5">
+#   <img src="6.jpg" alt="Pic 1">
+# </div> -->
+
+  <form id="birthday-form" action="https://formspree.io/f/mldbbeej" method="POST">
+    <h2 style="color: #4b0082;">Send Your Message to Me 💌</h2>
+    <textarea name="message" placeholder="Write your message here..." required></textarea><br>
+    <button class="submit-btn" type="submit">Send Message</button>
+  </form>
+
+  <!-- Hidden audio that plays on submit -->
+  <audio id="send-audio">
+    <source src="song.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    function startSurprise() {
+      document.getElementById('surprise-message').style.display = 'block';
+      document.getElementById('photos').style.display = 'flex';
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("birthday-form");
+      const audio = document.getElementById("send-audio");
+
+      if (form && audio) {
+        form.addEventListener("submit", function (event) {
+          event.preventDefault(); // stop default submission
+
+          // Play the audio
+          audio.play();
+
+          // Submit the form after audio ends
+          audio.onended = function () {
+            form.submit();
+          };
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
